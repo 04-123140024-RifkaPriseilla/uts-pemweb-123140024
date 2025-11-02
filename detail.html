@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Berita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Portal Berita Indonesia</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="#" onclick="history.back()">← Kembali</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="artikel-container">
+    <h2 id="judul-berita"></h2>
+    <p id="isi-berita"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Portal Berita Indonesia. Semua hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const judul = params.get("judul");
+    const isi = localStorage.getItem(judul);
+    document.getElementById("judul-berita").textContent = judul;
+    document.getElementById("isi-berita").textContent = isi || "Berita tidak ditemukan.";
+  </script>
+</body>
+</html>
